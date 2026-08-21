@@ -9,9 +9,8 @@ terraform {
   }
 
   # Remote state. Bootstrap the bucket and lock table once, out of band,
-  # then uncomment — same pattern as the CloudAdvisory platform: shared
-  # state lives outside the stack it manages, so `terraform destroy` here
-  # can never take the backend with it.
+  # then uncomment — shared state lives outside the stack it manages, so
+  # `terraform destroy` here can never take the backend with it.
   #
   # backend "s3" {
   #   bucket         = "davidops-tfstate"
@@ -24,6 +23,21 @@ terraform {
 
 provider "aws" {
   region = var.region
+
+  default_tags {
+    tags = {
+      Project   = "davidops-site"
+      ManagedBy = "terraform"
+      Owner     = "david-prosper-isinguzo"
+    }
+  }
+}
+
+# CloudFront only accepts certificates from us-east-1, no matter where the
+# rest of the stack lives. This alias exists solely so ACM lands there.
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
 
   default_tags {
     tags = {

@@ -1,45 +1,9 @@
-# ── Instance role: pull deploy bundles, be reachable over SSM ──
-
-data "aws_iam_policy_document" "ec2_assume" {
-  statement {
-    actions = ["sts:AssumeRole"]
-
-    principals {
-      type        = "Service"
-      identifiers = ["ec2.amazonaws.com"]
-    }
-  }
-}
-
-resource "aws_iam_role" "web" {
-  name               = "davidops-web"
-  assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
-}
-
-resource "aws_iam_role_policy_attachment" "web_ssm" {
-  role       = aws_iam_role.web.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-}
-
-data "aws_iam_policy_document" "web_artifacts" {
-  statement {
-    actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.artifacts.arn}/*"]
-  }
-}
-
-resource "aws_iam_role_policy" "web_artifacts" {
-  name   = "read-deploy-bundles"
-  role   = aws_iam_role.web.id
-  policy = data.aws_iam_policy_document.web_artifacts.json
-}
-
-resource "aws_iam_instance_profile" "web" {
-  name = "davidops-web"
-  role = aws_iam_role.web.name
-}
-
-# ── GitHub Actions deploy role, assumed via OIDC — no long-lived keys ──
+# GitHub Actions deploy role, assumed via OIDC — no long-lived access keys.
+#
+# This role survived the EC2 → CloudFront pivot, but its permissions did not:
+# it used to upload a tarball to an artifacts bucket and drive a release over
+# SSM. Now it syncs the built site straight to the origin bucket and
+# invalidates the distribution. Same trust model, new target.
 
 resource "aws_iam_openid_connect_provider" "github" {
   url             = "https://token.actions.githubusercontent.com"
@@ -78,24 +42,22 @@ resource "aws_iam_role" "deploy" {
 
 data "aws_iam_policy_document" "deploy" {
   statement {
-    sid       = "UploadBundle"
-    actions   = ["s3:PutObject"]
-    resources = ["${aws_s3_bucket.artifacts.arn}/*"]
+    sid       = "SyncSite"
+    actions   = ["s3:PutObject", "s3:DeleteObject", "s3:GetObject"]
+    resources = ["${aws_s3_bucket.site.arn}/*"]
+  }
+
+  # `aws s3 sync` diffs against the destination, so it needs to list.
+  statement {
+    sid       = "ListSite"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.site.arn]
   }
 
   statement {
-    sid     = "RunDeployOnInstance"
-    actions = ["ssm:SendCommand"]
-    resources = [
-      "arn:aws:ssm:${var.region}::document/AWS-RunShellScript",
-      aws_instance.web.arn,
-    ]
-  }
-
-  statement {
-    sid       = "ReadCommandResult"
-    actions   = ["ssm:GetCommandInvocation", "ssm:ListCommandInvocations"]
-    resources = ["*"]
+    sid       = "InvalidateCache"
+    actions   = ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]
+    resources = [aws_cloudfront_distribution.site.arn]
   }
 }
 
