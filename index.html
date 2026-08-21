@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>David Prosper Isinguzo — Cloud DevOps Engineer</title>
+    <meta
+      name="description"
+      content="Cloud DevOps Engineer in Lagos, Nigeria. AWS and Azure infrastructure as code with Terraform and Ansible, Kubernetes on EKS, and CI/CD pipelines with security gates on every push."
+    />
+    <link rel="canonical" href="https://davidprosperisinguzo.online/" />
+    <meta name="author" content="David Prosper Isinguzo" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="David Prosper Isinguzo — Cloud DevOps Engineer"
+    />
+    <meta
+      property="og:description"
+      content="AWS and Azure infrastructure as code with Terraform and Ansible, Kubernetes on EKS, and CI/CD pipelines with security gates on every push."
+    />
+    <meta property="og:url" content="https://davidprosperisinguzo.online/" />
+    <meta
+      property="og:image"
+      content="https://davidprosperisinguzo.online/images/headshot.jpg"
+    />
+    <meta property="og:image:alt" content="David Prosper Isinguzo" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./images/headshot.jpg" />
+    <script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const preferredLight = window.matchMedia(
+          "(prefers-color-scheme: light)",
+        ).matches;
+        document.documentElement.setAttribute(
+          "data-theme",
+          stored || (preferredLight ? "light" : "dark"),
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/tokens.css?v=7a94e2ed" />
+    <link rel="stylesheet" href="./assets/base.css?v=c9d1bed9" />
+    <link rel="stylesheet" href="./assets/home.css?v=8dd31b2c" />
+    <noscript>
+      <!-- Reveal animations are opacity:0 until JS observes them.
+           Without this, a JS failure hides the whole page. -->
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav id="nav" class="nav-scroll">
+      <a href="./index.html" class="nav-logo">davidprosperisinguzo.online</a>
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="nav-menu-btn"
+          id="navMenuBtn"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Open menu"
+        >
+          <span class="nav-menu-bar"></span>
+          <span class="nav-menu-bar"></span>
+          <span class="nav-menu-bar"></span>
+        </button>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeLabel">light</span>
+        </button>
+      </div>
+      <div class="nav-panel" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#about">about</a></li>
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#skills">skills</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="blog/">blog</a></li>
+          <li><a href="#contact">contact</a></li>
+          <li><a href="./files/David-Prosper-Isinguzo-CV.pdf" download="David-Prosper-Isinguzo-CV.pdf">resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- ══ Hero ══ -->
+      <section id="hero">
+        <div class="hero-inner">
+          <div>
+            <img
+              class="hero-avatar"
+              src="./images/headshot.jpg"
+              width="512"
+              height="512"
+              alt="Portrait of David Prosper Isinguzo"
+            />
+            <p class="hero-eyebrow">
+              Cloud DevOps Engineer · Lagos, Nigeria · Remote-first
+            </p>
+            <h1 class="hero-name">David Prosper<br />Isinguzo</h1>
+            <p class="hero-title">
+              If it can't be reviewed in a pull request, it isn't solved yet.
+            </p>
+            <p class="hero-desc">
+              I design and operate cloud infrastructure on AWS and Azure —
+              modular Terraform, Ansible, and Kubernetes on EKS — and build the
+              CI/CD pipelines that ship it with security gates on every push. I
+              work where infrastructure automation meets platform reliability:
+              finding the manual step, deleting it, and writing down what broke
+              so it doesn't break twice.
+            </p>
+            <div class="hero-ctas">
+              <a href="#contact" class="btn-primary">Contact me</a>
+              <a
+                href="./files/David-Prosper-Isinguzo-CV.pdf"
+                class="btn-secondary"
+                download="David-Prosper-Isinguzo-CV.pdf"
+                >Download CV</a
+              >
+              <a href="blog/" class="btn-secondary">Read the blog</a>
+              <a href="#projects" class="btn-secondary">Projects</a>
+            </div>
+            <div class="hero-badges">
+              <span class="hero-badge">KCNA — CNCF, valid to 2028</span>
+              <span class="hero-badge"
+                >The Linux Foundation — LFS250 · LFS158 · LFC102</span
+              >
+            </div>
+          </div>
+
+          <!-- Signature element — the one visual motif on this site -->
+          <div class="terminal reveal">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-path">~/davidops</span>
+            </div>
+            <pre class="terminal-body"><code><span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">terraform output</span></span>
+<span class="t-line"><span class="t-key">role</span>     = <span class="t-val">"cloud-devops-engineer"</span></span>
+<span class="t-line"><span class="t-dot" aria-hidden="true">●</span><span class="t-key">status</span>   = <span class="t-val">"operational"</span></span>
+<span class="t-line"><span class="t-key">location</span> = <span class="t-val">"lagos-ng · remote-first"</span></span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor"></span></span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ About ══ -->
+      <section id="about">
+        <div class="reveal">
+          <p class="section-label">about</p>
+          <h2 class="section-title">
+            Infrastructure as code.<br />Reliability as habit.
+          </h2>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <section class="about-block">
+              <h3 class="about-block-title">Who I am</h3>
+              <p>
+                I'm a DevOps engineer with production experience designing and
+                operating cloud infrastructure across AWS and Azure. My work
+                sits at the intersection of infrastructure automation, CI/CD
+                engineering, and platform reliability — building systems that
+                are repeatable, auditable, and safe to deploy on a Friday.
+              </p>
+            </section>
+
+            <section class="about-block">
+              <h3 class="about-block-title">What I do</h3>
+              <ul class="about-points">
+                <li>
+                  Design and operate cloud infrastructure on AWS and Azure —
+                  modular Terraform, Ansible, and Kubernetes on EKS.
+                </li>
+                <li>
+                  Build the CI/CD pipelines that ship it, with security gates
+                  on every push.
+                </li>
+                <li>
+                  Structure Terraform modules and write Ansible roles so an
+                  environment can be rebuilt from scratch, not repaired by hand.
+                </li>
+                <li>
+                  Run containerised workloads with Prometheus and Grafana in
+                  front of them, so failures are visible before users report
+                  them.
+                </li>
+                <li>
+                  Diagnose production incidents and write the fix up as a
+                  runbook the team can reuse.
+                </li>
+              </ul>
+            </section>
+
+            <section class="about-block">
+              <h3 class="about-block-title">What I care about</h3>
+              <ul class="about-principles">
+                <li>
+                  If a change can't be expressed as code, reviewed in a pull
+                  request, and deployed repeatably, it isn't solved yet.
+                </li>
+                <li>
+                  Green pipelines don't always tell the full story — a
+                  successful run and a working system are two different claims.
+                </li>
+                <li>
+                  Find the manual step and delete it, then write down what
+                  broke so it doesn't break twice.
+                </li>
+              </ul>
+            </section>
+          </div>
+          <dl class="about-facts">
+            <div class="about-fact">
+              <dt>based in</dt>
+              <dd>Lagos, Nigeria</dd>
+            </div>
+            <div class="about-fact">
+              <dt>working</dt>
+              <dd>Remote or hybrid</dd>
+            </div>
+            <div class="about-fact">
+              <dt>focus</dt>
+              <dd>DevOps · Cloud · Platform</dd>
+            </div>
+            <div class="about-fact">
+              <dt>education</dt>
+              <dd>B.Sc Computer Science, University of the People (2026–2029)</dd>
+            </div>
+            <div class="about-fact">
+              <dt>core stack</dt>
+              <dd>AWS · Terraform · Kubernetes · GitHub Actions · Linux</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Experience ══ -->
+      <section id="experience">
+        <div class="reveal">
+          <p class="section-label">experience</p>
+          <h2 class="section-title">Where I've shipped.</h2>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <p class="timeline-date">Jan 2026 – Jun 2026</p>
+            <h3 class="timeline-role">DevOps Engineer</h3>
+            <p class="timeline-org">
+              The CloudAdvisory Oy · Helsinki, Finland (Remote)
+            </p>
+            <ul class="timeline-points">
+              <li>
+                Provisioned multi-environment AWS infrastructure (VPC, EKS, RDS,
+                ECR, IAM/IRSA, Route53, ACM) with modular Terraform and Ansible
+                on an S3 remote backend with DynamoDB locking, cutting new
+                environment provisioning from several days to under 30 minutes.
+              </li>
+              <li>
+                Isolated shared state in a bootstrap module so a
+                <code>terraform destroy</code> on dev or prod could not wipe the
+                backend.
+              </li>
+              <li>
+                Designed and maintained GitHub Actions CI/CD pipelines — Semgrep
+                SAST, Maven tests, Docker builds, Trivy scans with a hard fail
+                on HIGH/CRITICAL CVEs, and Helm deploys — with branch-based
+                routing to dev and production.
+              </li>
+              <li>
+                Authored Kubernetes manifests and Helm charts for 9 Spring Boot
+                microservices (Deployments, Services, NetworkPolicies, PDBs,
+                per-environment HPAs) across isolated dev and prod environments
+                on Amazon EKS.
+              </li>
+              <li>
+                Deployed Prometheus and Grafana via kube-prometheus-stack,
+                giving the team real-time visibility across 30+ Kubernetes
+                workloads and exposing dashboards through ALB Ingress with ACM
+                wildcard TLS and external-dns against a Route53 hosted zone.
+              </li>
+              <li>
+                Migrated 20+ application secrets to AWS Secrets Manager via
+                External Secrets Operator and IRSA, eliminating plaintext
+                credential exposure, and remediated HIGH/CRITICAL CVEs across
+                Tomcat, Netty, Spring Cloud Config, Spring AI, and MCP Core.
+              </li>
+              <li>
+                Diagnosed CrashLoopBackOff and init-container failures by
+                tracing pod events and tuning liveness/readiness probes,
+                timeouts, and startup ordering — resolving production incidents
+                without escalation.
+              </li>
+              <li>
+                Wrote Python and Bash automation for provisioning, secret
+                rotation, and pipeline tooling, and enforced a
+                feature→dev→main Git flow with PR-gated Trivy/Checkov scanning
+                and Terraform plan output auto-posted to every PR.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Skills ══ -->
+      <section id="skills">
+        <div class="reveal">
+          <p class="section-label">skills</p>
+          <h2 class="section-title">The working stack.</h2>
+        </div>
+        <div class="skills-grid reveal">
+          <div class="skill-group">
+            <h3>cloud</h3>
+            <ul class="skill-list">
+              <li>AWS</li>
+              <li>EC2</li>
+              <li>VPC</li>
+              <li>EKS</li>
+              <li>RDS</li>
+              <li>ECR</li>
+              <li>S3</li>
+              <li>IAM / IRSA</li>
+              <li>Route53</li>
+              <li>ACM</li>
+              <li>CloudWatch</li>
+              <li>Azure</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>infrastructure as code</h3>
+            <ul class="skill-list">
+              <li>Terraform</li>
+              <li>Remote state / S3 backend</li>
+              <li>DynamoDB locking</li>
+              <li>Ansible</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>containers &amp; orchestration</h3>
+            <ul class="skill-list">
+              <li>Docker</li>
+              <li>Docker Compose</li>
+              <li>Kubernetes</li>
+              <li>Helm</li>
+              <li>External Secrets Operator</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>ci/cd</h3>
+            <ul class="skill-list">
+              <li>GitHub Actions</li>
+              <li>OIDC</li>
+              <li>Semgrep</li>
+              <li>Trivy</li>
+              <li>Checkov</li>
+              <li>Azure DevOps Pipelines</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>observability</h3>
+            <ul class="skill-list">
+              <li>Prometheus</li>
+              <li>Grafana</li>
+              <li>kube-prometheus-stack</li>
+              <li>CloudWatch</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>platform &amp; languages</h3>
+            <ul class="skill-list">
+              <li>Ubuntu Linux</li>
+              <li>Bash</li>
+              <li>Python</li>
+              <li>JavaScript / TypeScript</li>
+              <li>YAML</li>
+              <li>Nginx</li>
+              <li>external-dns</li>
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>MongoDB</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Projects ══ -->
+      <section id="projects">
+        <div class="reveal">
+          <p class="section-label">projects</p>
+          <h2 class="section-title">Built and shipped.</h2>
+        </div>
+        <div class="projects-grid is-single reveal">
+          <article class="project-card">
+            <p class="project-role">AWS · Terraform</p>
+            <h3 class="project-title">Three-Tier AWS Infrastructure</h3>
+            <p class="project-desc">
+              A modular three-tier AWS application — VPC subnetting, IAM, ALB,
+              DNS and SSL — running EC2 with RDS MySQL, with public and internal
+              ALB segmentation enforced through security groups. Resolved a
+              Terraform security-group dependency cycle by refactoring to
+              <code>aws_security_group_rule</code> and using
+              <code>terraform import</code>, with zero manual state edits.
+            </p>
+            <ul class="project-stack">
+              <li>Terraform</li>
+              <li>VPC</li>
+              <li>EC2</li>
+              <li>RDS MySQL</li>
+              <li>ALB</li>
+              <li>IAM</li>
+              <li>ACM</li>
+            </ul>
+            <a
+              class="project-link"
+              href="https://github.com/davidprosperisinguzo/terraform-book-review"
+              rel="noopener noreferrer"
+              target="_blank"
+              >View on GitHub →</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Certifications ══ -->
+      <section id="certifications">
+        <div class="reveal">
+          <p class="section-label">certifications</p>
+          <h2 class="section-title">Verified, and current.</h2>
+        </div>
+        <ul class="certs-list reveal">
+          <li>
+            <a
+              class="cert-item"
+              href="https://www.credly.com/badges/e365e142-f2ce-46c0-93b2-4c4880840442/linked_in_profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">KCNA: Kubernetes and Cloud Native Associate</p>
+              <p class="cert-issuer">CNCF · valid through 2028</p>
+              <p class="cert-id">ID LF-899tjdhc6l</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://www.credly.com/badges/b151c4f5-59b9-469e-b1b4-1c2ee0c0c422/linked_in_profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">LFS250: Kubernetes and Cloud Native Essentials</p>
+              <p class="cert-issuer">The Linux Foundation</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://www.credly.com/badges/5fa47387-f524-4b88-8859-454efac079d0/linked_in_profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">LFS158: Introduction to Kubernetes</p>
+              <p class="cert-issuer">The Linux Foundation</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://www.credly.com/badges/a4f9f847-fe01-47f6-b0d8-9782007a081f/linked_in_profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">LFC102: Inclusive Open Source Community Orientation</p>
+              <p class="cert-issuer">The Linux Foundation · issued Aug 2026</p>
+              <p class="cert-id">ID LF-c8s2423863</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://co-curricular-events.uopeople.edu/credentials/74291b86-de5b-4483-ad38-bfcccc10fcd9"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">Emotional Intelligence in Teamwork: Strengthening Workplace Relationships</p>
+              <p class="cert-issuer">University of the People · issued Aug 2026</p>
+              <p class="cert-id">ID 74291b86-de5b-4483-ad38-bfcccc10fcd9</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://www.udemy.com/certificate/UC-73090954-b8de-4bd4-bcf5-3f1507f995a2/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">DevOps for Beginners: Docker, Kubernetes, AWS &amp; Azure + 4 Projects</p>
+              <p class="cert-issuer">Udemy</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="cert-item"
+              href="https://verify.skilljar.com/c/mbvim94eh2bf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p class="cert-name">Claude 101</p>
+              <p class="cert-issuer">Anthropic</p>
+              <span class="cert-verify" aria-hidden="true">↗ verify</span>
+              <span class="visually-hidden">(opens the credential in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Blog ══ -->
+      <section id="blog">
+        <div class="reveal">
+          <p class="section-label">blog</p>
+          <h2 class="section-title">Runbooks, not think pieces.</h2>
+        </div>
+        <div class="blog-previews reveal">
+          <!-- build:home-blog-previews -->
+          <p class="blog-empty-note">
+            First posts are in progress — production incidents written up as
+            runbooks. Check back shortly.
+          </p>
+      <!-- /build:home-blog-previews -->
+        </div>
+        <p class="section-cta">
+          <a href="blog/" class="btn-secondary">Go to the blog</a>
+        </p>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ══ Contact ══ -->
+      <section id="contact">
+        <div class="reveal">
+          <p class="section-label">contact</p>
+          <h2 class="section-title">Let's talk infrastructure.</h2>
+        </div>
+        <div class="contact-grid reveal">
+          <div>
+            <p class="contact-text">
+              Open to mid-level DevOps, Cloud, and Platform Engineering roles,
+              remote or hybrid. If you have a pipeline that keeps breaking or a
+              stack that isn't in code yet, that's the conversation I want.
+            </p>
+            <ul class="contact-links">
+              <li>
+                <a href="mailto:davidprosperisinguzo@gmail.com">
+                  <span class="contact-key">email</span>
+                  davidprosperisinguzo@gmail.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/davidprosperisinguzo"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span class="contact-key">github</span>
+                  davidprosperisinguzo
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://linkedin.com/in/davidpisinguzo"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span class="contact-key">linkedin</span>
+                  davidpisinguzo
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-path">~/davidops</span>
+            </div>
+            <pre class="terminal-body" aria-hidden="true"><code><span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">cat availability.tf</span></span>
+<span class="t-line"><span class="t-key">open_to</span>  = <span class="t-val">["devops", "cloud", "platform"]</span></span>
+<span class="t-line"><span class="t-key">mode</span>     = <span class="t-val">"remote | hybrid"</span></span>
+<span class="t-line"><span class="t-key">timezone</span> = <span class="t-val">"WAT (UTC+1)"</span></span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor"></span></span></code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-copy">© 2026 David Prosper Isinguzo</p>
+      <p class="footer-tagline">
+        provisioned with <span>terraform</span> · served by <span>nginx</span>
+        on <span>ec2</span>
+      </p>
+    </footer>
+
+    <script src="./assets/site.js?v=6a1389f1" defer></script>
+  </body>
+</html>

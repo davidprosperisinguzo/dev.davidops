@@ -1,0 +1,15 @@
+# cp terraform.tfvars.example terraform.tfvars, then fill in.
+# terraform.tfvars is gitignored — keep environment-specific values here.
+
+region        = "eu-west-2"
+domain_name   = "davidprosperisinguzo.online"
+instance_type = "t3.micro"
+
+# An EXISTING key pair in the account. Must live in the region above -- key
+# pairs are region-scoped. Check with:
+#   aws ec2 describe-key-pairs --region eu-west-2 --query "KeyPairs[].KeyName"
+key_pair_name = "secret-access"
+
+# SSH source. Open while testing; set to "<your-ip>/32" once this stops being
+# a throwaway box. Find yours with: curl -s ifconfig.me
+admin_cidr = "0.0.0.0/0"

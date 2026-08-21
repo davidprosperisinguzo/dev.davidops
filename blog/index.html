@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — David Prosper Isinguzo</title>
+    <meta
+      name="description"
+      content="Notes on AWS, Kubernetes, Terraform, and production incidents — written up as runbooks by David Prosper Isinguzo, Cloud DevOps Engineer."
+    />
+    <link
+      rel="canonical"
+      href="https://davidprosperisinguzo.online/blog/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blog — David Prosper Isinguzo" />
+    <meta
+      property="og:description"
+      content="Notes on AWS, Kubernetes, Terraform, and production incidents — written up as runbooks."
+    />
+    <meta
+      property="og:url"
+      content="https://davidprosperisinguzo.online/blog/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const preferredLight = window.matchMedia(
+          "(prefers-color-scheme: light)",
+        ).matches;
+        document.documentElement.setAttribute(
+          "data-theme",
+          stored || (preferredLight ? "light" : "dark"),
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="../assets/tokens.css?v=7a94e2ed" />
+    <link rel="stylesheet" href="../assets/base.css?v=c9d1bed9" />
+    <link rel="stylesheet" href="../assets/blog.css?v=5ea5bd43" />
+    <noscript>
+      <!-- Reveal animations are opacity:0 until JS observes them.
+           Without this, a JS failure hides the whole page. -->
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav id="nav" class="nav-scroll nav-solid">
+      <a href="../index.html" class="nav-logo">davidprosperisinguzo.online</a>
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="nav-menu-btn"
+          id="navMenuBtn"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Open menu"
+        >
+          <span class="nav-menu-bar"></span>
+          <span class="nav-menu-bar"></span>
+          <span class="nav-menu-bar"></span>
+        </button>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeLabel">light</span>
+        </button>
+      </div>
+      <div class="nav-panel" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="../index.html#about">about</a></li>
+          <li><a href="../index.html#experience">experience</a></li>
+          <li><a href="../index.html#skills">skills</a></li>
+          <li><a href="../index.html#projects">projects</a></li>
+          <li><a href="./" aria-current="page">blog</a></li>
+          <li><a href="../index.html#contact">contact</a></li>
+          <li><a href="../files/David-Prosper-Isinguzo-CV.pdf" download="David-Prosper-Isinguzo-CV.pdf">resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="blog-wrap">
+        <header class="page-header">
+          <p class="page-header-label">blog</p>
+          <h1>Runbooks, not think&nbsp;pieces.</h1>
+          <p class="page-header-lead">
+            Production problems I actually hit — symptom, diagnosis, root cause,
+            fix, and what I changed afterwards so it would not happen twice.
+          </p>
+          <!-- build:count -->
+        <p class="page-header-sub">0 published</p>
+      <!-- /build:count -->
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter articles by topic">
+          <!-- build:filters -->
+        <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="AWS" aria-pressed="false">AWS</button>
+        <button type="button" class="filter-btn" data-filter="Kubernetes" aria-pressed="false">Kubernetes</button>
+        <button type="button" class="filter-btn" data-filter="Terraform" aria-pressed="false">Terraform</button>
+        <button type="button" class="filter-btn" data-filter="Incident" aria-pressed="false">Incident</button>
+        <button type="button" class="filter-btn" data-filter="Observability" aria-pressed="false">Observability</button>
+      <!-- /build:filters -->
+        </div>
+
+        <!-- build:featured -->
+
+      <!-- /build:featured -->
+
+        <div class="articles-grid">
+          <!-- build:articles-grid -->
+        <div class="articles-empty terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <pre class="terminal-body"><code><span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">ls -1 posts/</span></span>
+<span class="t-line"><span class="t-comment"># no posts yet — first runbook in progress</span></span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cursor"></span></span></code></pre>
+        </div>
+      <!-- /build:articles-grid -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-copy">© 2026 David Prosper Isinguzo</p>
+      <p class="footer-tagline">
+        provisioned with <span>terraform</span> · served by
+        <span>nginx</span> on <span>ec2</span>
+      </p>
+    </footer>
+
+    <script src="../assets/site.js?v=6a1389f1" defer></script>
+  </body>
+</html>

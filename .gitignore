@@ -1,0 +1,27 @@
+node_modules/
+.DS_Store
+*.log
+
+# Terraform
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+
+.github/
+AGENTS.md
+
+# Credentials & secrets (defensive — none of these exist today, keep it that way)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials
+.aws/
+*.tfplan
+.terraform.tfstate.lock.info

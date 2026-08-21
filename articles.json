@@ -1,0 +1,14 @@
+{
+  "$comment": "Blog manifest. Add an entry here, write the matching blog/<href> page, then run `npm run build` to regenerate the listings. See AGENTS.md for the field reference.",
+  "filters": [
+    "All",
+    "AWS",
+    "Kubernetes",
+    "Terraform",
+    "Incident",
+    "Observability"
+  ],
+  "featured": null,
+  "published": [],
+  "comingSoon": []
+}
