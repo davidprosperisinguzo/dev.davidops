@@ -1,56 +1,49 @@
 # Publishing a post
 
-## 1. Write the page
+## 1. Create the React article route
 
-Copy an existing post in `blog/` if there is one; otherwise start from the
-skeleton below. Article pages load `article.css`, not `blog.css`.
+Blog articles are React content, not hand-authored legacy HTML. Add the
+article page/component and register its route before linking to it.
 
-```html
-<link rel="stylesheet" href="../assets/tokens.css" />
-<link rel="stylesheet" href="../assets/base.css" />
-<link rel="stylesheet" href="../assets/article.css" />
+Set the canonical URL to:
+
+```text
+https://davidprosperisinguzo.online/blog/<slug>.html
 ```
 
-Structure: `.article-hero` (breadcrumb, `.article-category`, `<h1>`,
-`.article-subtitle`, `.article-meta-bar`) then `.article-body` for the prose.
-Available inside the body: `.callout` with `.callout-label`, `.table-wrap`
-around any `<table>`, `<pre><code>` for code, and `.article-tags` /
-`.article-nav` at the end.
+## 2. Register the article
 
-Set the canonical and Open Graph URLs to
-`https://davidprosperisinguzo.online/blog/<slug>.html`.
+Add an entry to `published` in `articles.json`.
 
-## 2. Register it
+```json
+{
+  "href": "slug.html",
+  "tag": "AWS · Incident",
+  "title": "Article title",
+  "excerpt": "Short verified summary",
+  "year": "2026",
+  "readMinutes": "8 min",
+  "filters": ["AWS", "Incident"],
+  "homePreview": true,
+  "homeTag": "AWS · Incident"
+}
+```
 
-Add an entry to `published` in `articles.json`. Field reference is in
-[AGENTS.md](AGENTS.md). Values in a post's `filters` must already exist in the
-top-level `filters` array, or the post won't be reachable from the filter bar.
+Filter values must exist in the manifest's top-level `filters` array.
 
-Set `homePreview: true` for the two or three posts that should also appear on
-the homepage.
-
-## 3. Build and commit
+## 3. Build and test
 
 ```bash
-npm run build:all
+npm run build
+npm test
 ```
 
-This rewrites the listing blocks in `blog/index.html` and `index.html`, and
-re-stamps asset links with content hashes. **Commit the generated output** —
-the deploy workflow runs `build:all` then `git diff --exit-code`, so a stale
-commit fails the build rather than shipping a mismatched site.
-
-```bash
-git add articles.json blog/ index.html assets/
-git commit -m "post: <slug>"
-git push
-```
+The build regenerates `dist/`; this directory is generated and ignored.
 
 ## 4. Deploy
 
-The deploy workflow is kept outside this repo (`.github/` is gitignored), so
-**pushing to `main` does not release the site.** Run the release yourself:
-build, upload the bundle to the artifact bucket, then apply it on the EC2
-origin over SSM — staged to a temp dir and `rsync --delete`d into the web
-root, so a partial download is never served. Finish by reloading Nginx and
-checking `https://davidprosperisinguzo.online/` returns 200.
+```bash
+npm run deploy
+```
+
+The deploy script syncs only `dist/` to S3 and invalidates CloudFront.

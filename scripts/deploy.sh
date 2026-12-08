@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
 # Build, sync to the origin bucket, invalidate the edge cache.
-#
-# Replaces the old tarball-to-artifacts-bucket + SSM release path, which only
-# made sense when the origin was an EC2 box running Nginx. The bucket and
-# distribution are read from Terraform outputs rather than hardcoded, so this
-# keeps working if the stack is ever rebuilt.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,45 +21,37 @@ fi
 if [ "${SKIP_BUILD:-0}" = "1" ]; then
     echo "→ skipping build (SKIP_BUILD=1)"
 else
-    echo "→ building"
-    npm run build:all
+    echo "→ building React application"
+    npm run build
 fi
 
-# Anything not part of the published site. Kept in one place so the two sync
-# passes below cannot drift apart.
-EXCLUDES=(
-    --exclude ".git/*"
-    --exclude ".github/*"
-    --exclude ".claude/*"
-    --exclude "infra/*"
-    --exclude "scripts/*"
-    --exclude "node_modules/*"
-    --exclude "images/headshot-original.jpg"
-    --exclude "*.md"
-    --exclude "package.json"
-    --exclude "package-lock.json"
-    --exclude ".gitignore"
-    --exclude ".DS_Store"
-)
+if [ ! -f "dist/index.html" ] || [ ! -f "dist/blog/index.html" ]; then
+    echo "React build did not emit dist/index.html and dist/blog/index.html" >&2
+    exit 1
+fi
 
-# Pass 1 — everything except HTML. CSS and JS are requested with a ?v= content
-# hash, and images/PDFs change under a new name, so these are safe to pin for
-# a year at the edge and in the browser.
-echo "→ syncing assets to s3://$BUCKET"
-aws s3 sync . "s3://$BUCKET" \
+# Partition the generated React dist output into cache classes.
+echo "→ syncing versioned assets to s3://$BUCKET"
+aws s3 sync dist "s3://$BUCKET" \
     --delete \
-    "${EXCLUDES[@]}" \
-    --exclude "*.html" \
+    --exclude "*" \
+    --include "assets/*" \
     --cache-control "public, max-age=31536000, immutable"
 
-# Pass 2 — HTML. Must revalidate every time or a deploy would not be visible
-# until the browser cache expired, invalidation or not.
-echo "→ syncing HTML"
-aws s3 sync . "s3://$BUCKET" \
+echo "→ syncing files and images"
+aws s3 sync dist "s3://$BUCKET" \
     --delete \
-    "${EXCLUDES[@]}" \
+    --exclude "*" \
+    --include "files/*" \
+    --include "images/*" \
+    --cache-control "public, max-age=86400"
+
+echo "→ syncing HTML"
+aws s3 sync dist "s3://$BUCKET" \
+    --delete \
     --exclude "*" \
     --include "*.html" \
+    --include "blog/*.html" \
     --cache-control "public, max-age=0, must-revalidate" \
     --content-type "text/html; charset=utf-8"
 

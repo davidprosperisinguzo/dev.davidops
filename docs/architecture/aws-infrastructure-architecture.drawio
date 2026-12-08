@@ -1,0 +1,168 @@
+<mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1400" math="0" shadow="0" adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="&lt;b&gt;davidops — AWS infrastructure&lt;/b&gt;&lt;br&gt;Static site: S3 private origin behind CloudFront. No compute, no VPC, no Route 53." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=15;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="40" y="-10" width="760" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;&lt;br&gt;Solid dark box — AWS resource defined in infra/*.tf and live&lt;br&gt;Dashed teal frame — AWS region boundary&lt;br&gt;Dashed orange box — external to AWS, changed by hand&lt;br&gt;Dashed grey — provisioned in AWS but not yet wired up&lt;br&gt;&lt;br&gt;Steps 1–5 trace a single visitor request.&lt;br&gt;Distribution ID, certificate ARN and account ID are&lt;br&gt;deliberately not rendered — read them with&lt;br&gt;&lt;i&gt;terraform -chdir=infra output&lt;/i&gt;." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F7F7F7;strokeColor=#B0B0B0;fontSize=11;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="400" height="215" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="awscloud" value="AWS Account" style="sketch=0;points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+      <mxGeometry x="470" y="40" width="1130" height="1300" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="rgn-use1" value="us-east-1 — certificate only" style="sketch=0;points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="520" y="90" width="520" height="200" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="acm-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="560" y="140" width="440" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="acm-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager;" vertex="1" parent="1">
+      <mxGeometry x="576" y="161" width="78" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="acm-text" value="&lt;b&gt;AWS Certificate Manager&lt;/b&gt;&lt;br&gt;Public certificate, DNS validation&lt;br&gt;Covers the apex domain + www&lt;br&gt;Pinned to us-east-1 by provider alias —&lt;br&gt;CloudFront accepts no other region&lt;br&gt;Validation CNAMEs live at Namecheap" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="668" y="148" width="320" height="105" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="cf-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="560" y="360" width="440" height="150" as="geometry"/>
+    </mxCell>
+    <mxCell id="cf-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="1">
+      <mxGeometry x="576" y="396" width="78" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="cf-text" value="&lt;b&gt;Amazon CloudFront&lt;/b&gt; — global, TLS terminates here&lt;br&gt;Aliases: apex + www · redirect-to-https&lt;br&gt;sni-only · minimum TLSv1.2_2021 · HTTP/2 · IPv6&lt;br&gt;default_root_object = index.html · compress&lt;br&gt;Cache: AWS Managed-CachingOptimized&lt;br&gt;Headers: AWS Managed-SecurityHeadersPolicy&lt;br&gt;Errors: 403 → /404.html and 404 → /404.html&lt;br&gt;PriceClass_200 — keeps the African edge locations" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="668" y="368" width="320" height="135" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="cffn" value="&lt;b&gt;CloudFront Function — davidops-directory-index&lt;/b&gt;&lt;br&gt;viewer-request · runtime cloudfront-js-2.0 · published&lt;br&gt;/blog/ → /blog/index.html · /blog → /blog/index.html&lt;br&gt;Exists because a private OAC origin has no default-index&lt;br&gt;behaviour the way an S3 website endpoint would" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;fillColor=#F3EBFF;strokeColor=#8C4FFF;strokeWidth=2;arcSize=6;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="560" y="570" width="440" height="100" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="oac" value="&lt;b&gt;Origin Access Control&lt;/b&gt; — SigV4, signing_behavior = always&lt;br&gt;origin type s3 · the only identity allowed to read the bucket" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;fillColor=#F3EBFF;strokeColor=#8C4FFF;strokeWidth=2;arcSize=6;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="600" y="720" width="360" height="60" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="rgn-euw2" value="eu-west-2 — origin bucket" style="sketch=0;points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="520" y="830" width="520" height="230" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="s3-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="560" y="880" width="440" height="140" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+      <mxGeometry x="576" y="911" width="78" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3-text" value="&lt;b&gt;Amazon S3 — private origin bucket&lt;/b&gt;&lt;br&gt;REST origin, &lt;i&gt;not&lt;/i&gt; an S3 website endpoint&lt;br&gt;All four public-access blocks on&lt;br&gt;SSE-S3 (AES256) · versioning enabled&lt;br&gt;Noncurrent versions expire after 30 days&lt;br&gt;Incomplete multipart uploads aborted after 7 days&lt;br&gt;Policy: s3:GetObject to cloudfront.amazonaws.com,&lt;br&gt;conditioned on AWS:SourceArn = this distribution" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="668" y="886" width="320" height="128" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="oidc-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="560" y="1110" width="400" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="oidc-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="1">
+      <mxGeometry x="576" y="1121" width="78" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="oidc-text" value="&lt;b&gt;IAM OIDC identity provider&lt;/b&gt;&lt;br&gt;token.actions.githubusercontent.com&lt;br&gt;aud = sts.amazonaws.com&lt;br&gt;No long-lived access keys anywhere" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="668" y="1123" width="280" height="75" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="role-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="1110" width="450" height="180" as="geometry"/>
+    </mxCell>
+    <mxCell id="role-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="1">
+      <mxGeometry x="1036" y="1161" width="78" height="78" as="geometry"/>
+    </mxCell>
+    <mxCell id="role-text" value="&lt;b&gt;IAM role — davidops-deploy&lt;/b&gt;&lt;br&gt;sts:AssumeRoleWithWebIdentity via the provider&lt;br&gt;Trust condition: sub LIKE repo:OWNER/REPO:*&lt;br&gt;&lt;br&gt;s3:PutObject / DeleteObject / GetObject on bucket/*&lt;br&gt;s3:ListBucket on the bucket&lt;br&gt;cloudfront:CreateInvalidation / GetInvalidation&lt;br&gt;on this distribution only — nothing broader" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+      <mxGeometry x="1128" y="1120" width="330" height="160" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="user" value="Visitor" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+      <mxGeometry x="60" y="396" width="78" height="78" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="namecheap" value="&lt;b&gt;Namecheap DNS&lt;/b&gt;&lt;br&gt;&lt;i&gt;External — outside AWS · manual step&lt;/i&gt;&lt;br&gt;&lt;br&gt;Terraform holds no Namecheap credentials, so every&lt;br&gt;record below is added by hand in the dashboard&lt;br&gt;(Domain List → Manage → Advanced DNS).&lt;br&gt;&lt;br&gt;ALIAS&amp;nbsp; @&amp;nbsp;&amp;nbsp;&amp;nbsp; → distribution.cloudfront.net&lt;br&gt;CNAME&amp;nbsp; www&amp;nbsp; → distribution.cloudfront.net&lt;br&gt;CNAME × 2 → ACM validation records&lt;br&gt;&lt;br&gt;No Route 53 hosted zone exists — $0/month DNS.&lt;br&gt;The validation CNAMEs must stay for auto-renewal." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;dashed=1;dashPattern=8 4;strokeWidth=2;fillColor=#FFF4E6;strokeColor=#D45B07;fontSize=11;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="180" y="330" width="270" height="210" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="dev" value="&lt;b&gt;Developer — local machine&lt;/b&gt;&lt;br&gt;&lt;i&gt;External — how deploys actually happen today&lt;/i&gt;&lt;br&gt;npm run deploy → scripts/deploy.sh&lt;br&gt;Bucket and distribution read from local&lt;br&gt;Terraform state" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="60" y="900" width="290" height="120" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="gha" value="&lt;b&gt;GitHub Actions&lt;/b&gt;&lt;br&gt;&lt;i&gt;Scaffolded, not yet wired&lt;/i&gt;&lt;br&gt;&lt;br&gt;.github/ is gitignored, so no workflow is&lt;br&gt;tracked in the repo and none can run on&lt;br&gt;GitHub. The AWS side below exists and is&lt;br&gt;idle — this path carries no traffic today." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;dashed=1;dashPattern=8 4;strokeWidth=2;fillColor=#F0F0F0;strokeColor=#9E9E9E;fontSize=11;fontColor=#6B6B6B;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="60" y="1120" width="290" height="150" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-user-nc" value="1 · DNS lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;fontColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="namecheap">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-nc-cf" value="2 · ALIAS @ and CNAME www&lt;br&gt;resolve to the distribution domain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;fontColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;" edge="1" parent="1" source="namecheap" target="cf-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-acm-cf" value="attached as the viewer certificate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;strokeWidth=2;fontSize=11;fontColor=#DD344C;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="acm-card" target="cf-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-cf-fn" value="3 · viewer-request hook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;fontColor=#232F3E;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cf-card" target="cffn">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-fn-oac" value="4 · rewritten URI · cache lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;fontColor=#232F3E;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cffn" target="oac">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-oac-s3" value="5 · signed origin request (SigV4)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;fontColor=#232F3E;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="oac" target="s3-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-dev-s3" value="aws s3 sync --delete&lt;br&gt;3 cache-tier passes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D8102;strokeWidth=2;fontSize=11;fontColor=#1D8102;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev" target="s3-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-dev-cf" value="aws cloudfront create-invalidation --paths /*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D8102;strokeWidth=2;fontSize=11;fontColor=#1D8102;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev" target="cf-card">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="500" y="900"/>
+          <mxPoint x="500" y="480"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-gha-oidc" value="OIDC token — inert today" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9E9E9E;strokeWidth=2;fontSize=11;fontColor=#6B6B6B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="gha" target="oidc-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-oidc-role" value="AssumeRoleWithWebIdentity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9E9E9E;strokeWidth=2;fontSize=11;fontColor=#6B6B6B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.28;entryDx=0;entryDy=0;" edge="1" parent="1" source="oidc-card" target="role-card">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-role-s3" value="grants s3 sync&lt;br&gt;(unused today)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9E9E9E;strokeWidth=2;fontSize=11;fontColor=#6B6B6B;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="role-card" target="s3-card">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1510" y="1200"/>
+          <mxPoint x="1510" y="950"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e-role-cf" value="grants invalidation&lt;br&gt;(unused today)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9E9E9E;strokeWidth=2;fontSize=11;fontColor=#6B6B6B;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="role-card" target="cf-card">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1550" y="1146"/>
+          <mxPoint x="1550" y="465"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="absent" value="&lt;b&gt;Deliberately not present&lt;/b&gt;&lt;br&gt;&lt;br&gt;No VPC · no subnets · no EC2, ECS, EKS or Lambda&lt;br&gt;No ALB/NLB · no NAT Gateway · no WAF · no Cognito&lt;br&gt;No RDS, Aurora, DynamoDB, ElastiCache&lt;br&gt;No SQS, SNS, EventBridge&lt;br&gt;No Route 53 hosted zone (confirmed zero in the account)&lt;br&gt;&lt;br&gt;An earlier EC2 + Nginx + Certbot + Route 53 plan was&lt;br&gt;scaffolded in Terraform and deleted before any apply.&lt;br&gt;Nothing from it was ever provisioned." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#F7F7F7;strokeColor=#B0B0B0;fontSize=11;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+      <mxGeometry x="40" y="580" width="380" height="200" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

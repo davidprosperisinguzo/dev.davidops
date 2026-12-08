@@ -13,5 +13,5 @@ variable "domain_name" {
 variable "github_repo" {
   description = "owner/name of the repo allowed to assume the deploy role via OIDC."
   type        = string
-  default     = "davidprosperisinguzo/davidops"
+  default     = "davidprosperisinguzo/dev.davidops"
 }

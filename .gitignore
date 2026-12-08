@@ -10,7 +10,6 @@ infra/.terraform/
 crash.log
 
 
-.github/
 AGENTS.md
 
 # Credentials & secrets (defensive — none of these exist today, keep it that way)
@@ -28,3 +27,6 @@ credentials
 
 .claude/
 CLAUDE.md
+
+/dist/
+.tsupgrader/runtime-validation/
