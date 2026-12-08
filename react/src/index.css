@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import "../../assets/tokens.css";
+@import "tailwindcss";
 
 @theme {
   --color-bg: var(--bg);
