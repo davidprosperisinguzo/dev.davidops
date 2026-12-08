@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const appRoot = resolve(projectRoot, "react");
@@ -9,11 +10,16 @@ const appRoot = resolve(projectRoot, "react");
 export default defineConfig({
   root: appRoot,
   base: "/",
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   publicDir: false,
   server: {
     fs: {
       allow: [projectRoot],
+    },
+  },
+  resolve: {
+    alias: {
+      "@": resolve(appRoot, "src"),
     },
   },
   build: {
@@ -37,5 +43,8 @@ export default defineConfig({
         },
       },
     },
+  },
+  css: {
+    postcss: resolve(projectRoot, "postcss.config.mjs"),
   },
 });

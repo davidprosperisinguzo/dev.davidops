@@ -1,8 +1,5 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "../../assets/tokens.css";
-import "../../assets/base.css";
-import "../../assets/home.css";
-import "../../assets/blog.css";
+import "./index.css";
 import Page from "./Page.jsx";
 
 const rootElement = document.getElementById("root");
