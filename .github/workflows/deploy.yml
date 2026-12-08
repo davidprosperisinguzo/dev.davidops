@@ -1,0 +1,57 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # required to mint the OIDC token
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build React application
+        run: npm run build
+
+      - name: Fail if the build left the tree dirty
+        # Generated dist/ is ignored; source changes must remain deterministic.
+        run: git diff --exit-code
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # scripts/deploy.sh reads its targets from Terraform outputs, which CI
+      # has no state file for — so the same script is driven by the two
+      # repository variables instead, and skips the build it already did.
+      - name: Sync and invalidate
+        env:
+          DEPLOY_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
+          DEPLOY_DISTRIBUTION_ID: ${{ vars.AWS_DISTRIBUTION_ID }}
+          SKIP_BUILD: "1"
+        run: bash scripts/deploy.sh
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 5); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.SITE_DOMAIN }}/")
+            [ "$code" = "200" ] && echo "live (HTTP $code)" && exit 0
+            echo "attempt $i: HTTP $code" && sleep 6
+          done
+          exit 1
