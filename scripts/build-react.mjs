@@ -1,7 +1,6 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { build, createServer } from "vite";
 
@@ -55,9 +54,5 @@ try {
 } finally {
   await vite.close();
 }
-
-const builtAssets = path.join(outputRoot, "assets");
-await mkdir(builtAssets, { recursive: true });
-await cp(path.join(projectRoot, "assets"), builtAssets, { recursive: true });
 
 console.log("build:react — emitted static React pages to dist/");

@@ -44,7 +44,4 @@ export default defineConfig({
       },
     },
   },
-  css: {
-    postcss: resolve(projectRoot, "postcss.config.mjs"),
-  },
 });

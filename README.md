@@ -10,7 +10,7 @@ legacy HTML implementation.
 
 ```text
 react/                 React routes and components
-assets/                Shared CSS and design tokens
+assets/tokens.css      Design tokens (styles live in react/src/index.css)
 articles.json          Blog manifest
 scripts/build-react.mjs
                        Vite build and static React prerender

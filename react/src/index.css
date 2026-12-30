@@ -22,6 +22,8 @@
   --text-base: var(--text-base);
   --text-sm: var(--text-sm);
   --text-xs: var(--text-xs);
+  --text-base--line-height: var(--leading);
+  --text-sm--line-height: var(--leading);
   --leading: var(--leading);
   --leading-tight: var(--leading-tight);
   --tracking-label: var(--tracking-label);
@@ -57,118 +59,116 @@
   @keyframes cursor-blink {
     to { visibility: hidden; }
   }
-}
 
-/* Base reset and global styles */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  width: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  --animate-sheet-in: sheet-in 260ms var(--ease-out);
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
   }
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
-  line-height: var(--leading);
-  width: 100%;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+/* Element defaults live in the base layer so Tailwind utilities can override
+   them. Unlayered rules would beat every utility; Preflight does the reset. */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--panel-border) var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Clear the fixed header when jumping to an anchor. */
+  [id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  a,
+  dd {
+    overflow-wrap: break-word;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  ::selection {
+    background: var(--teal);
+    color: var(--on-teal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
 }
 
-body.nav-open {
-  overflow: hidden;
+@layer components {
+  /* Section headers read as shell comments: "# about". */
+  .section-label {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    color: var(--text-muted);
+  }
+
+  .section-label::before {
+    content: "# ";
+    color: var(--teal-dim);
+  }
+
+  .inline-code {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--teal-line);
+    border-radius: var(--radius-sm);
+    background: var(--teal-wash);
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: var(--space-page-x);
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--teal);
+    color: var(--on-teal);
+    font-size: var(--text-sm);
+    transform: translateY(-200%);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
 }
 
-img,
-svg,
-video {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-p,
-li,
-a,
-span {
-  overflow-wrap: break-word;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
-}
-
-/* Skip link */
-.skip-link {
-  position: absolute;
-  top: 0.5rem;
-  left: var(--space-page-x);
-  z-index: 10000;
-  padding: 0.65rem 1rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--on-teal);
-  background: var(--teal);
-  border-radius: var(--radius-sm);
-  transform: translateY(-200%);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-/* Screen reader only */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Focus styles */
-:focus {
-  outline: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

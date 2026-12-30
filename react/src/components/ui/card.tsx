@@ -1,12 +1,16 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
 
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & {
+  variant?: "default" | "hover-lift";
+}>(
+  ({ className, variant = "default", ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
         "rounded-lg border border-panel-border bg-panel text-text shadow",
+        variant === "hover-lift" &&
+          "transition-all duration-normal ease-out hover:-translate-y-1 hover:border-teal-dim hover:shadow-[var(--shadow)]",
         className,
       )}
       {...props}

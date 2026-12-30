@@ -18,8 +18,8 @@ export function Terminal({ children, className, title, path = "~/davidops" }: Te
         {title && <span className="ml-auto text-xs text-text-muted font-mono">{title}</span>}
         {path && <span className="ml-auto text-xs text-text-muted font-mono">{path}</span>}
       </div>
-      <pre className="m-0 p-4 font-mono text-sm overflow-x-auto tab-size-2 text-text">
-        <code>{children}</code>
+      <pre className="overflow-x-auto p-3 font-mono text-xs leading-loose text-text sm:p-5 sm:text-sm">
+        <code className="block min-w-max">{children}</code>
       </pre>
     </div>
   );
@@ -32,9 +32,9 @@ export interface TerminalLineProps {
 
 export function TerminalLine({ children, className }: TerminalLineProps) {
   return (
-    <div className={cn("block relative pl-8 whitespace-pre", className)}>
+    <span className={cn("block relative pl-[2ch] whitespace-pre", className)}>
       {children}
-    </div>
+    </span>
   );
 }
 
@@ -62,12 +62,12 @@ export const TerminalDot = () => (
   <span className="absolute left-0 text-teal" aria-hidden="true">
     ●
     <span
-      className="absolute left-1/2 top-1/2 w-1.5 h-1.5 -ml-0.75 -mt-0.75 rounded-full bg-teal animate-dot-pulse"
+      className="absolute left-[0.4em] top-1/2 w-1.5 h-1.5 -ml-[3px] -mt-[3px] rounded-full bg-teal animate-dot-pulse"
       aria-hidden="true"
     />
   </span>
 );
 
 export const TerminalCursor = () => (
-  <span className="inline-block w-[0.55em] h-1em align-text-bottom bg-teal animate-cursor-blink" aria-hidden="true" />
+  <span className="inline-block w-[0.55em] h-[1em] align-text-bottom bg-teal animate-cursor-blink" aria-hidden="true" />
 );
