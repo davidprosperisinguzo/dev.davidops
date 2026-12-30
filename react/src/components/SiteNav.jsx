@@ -1,161 +1,128 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { cvUrl } from "../assets.js";
 
-const links = [
-  ["about", "#about"],
-  ["experience", "#experience"],
-  ["skills", "#skills"],
-  ["projects", "#projects"],
-];
+const sections = ["about", "experience", "skills", "projects"];
+
+function navLinks(page) {
+  // Section anchors only exist on the homepage, so other pages link back to it.
+  const home = page === "home" ? "" : "/";
+  return [
+    ...sections.map((id) => ({ label: id, href: `${home}#${id}` })),
+    { label: "blog", href: "/blog/", current: page === "blog" },
+    { label: "contact", href: `${home}#contact` },
+    { label: "resume", href: cvUrl, download: "David-Prosper-Isinguzo-CV.pdf" },
+  ];
+}
+
+function NavLink({ link, className, ...props }) {
+  return (
+    <a
+      {...props}
+      href={link.href}
+      download={link.download}
+      aria-current={link.current ? "page" : undefined}
+      className={cn(
+        "inline-flex min-h-[var(--touch-min)] items-center rounded-sm text-sm transition-colors hover:text-teal",
+        link.current ? "text-teal" : "text-text-muted",
+        className,
+      )}
+    >
+      <span className="mr-[1ch] opacity-60" aria-hidden="true">#</span>
+      {link.label}
+    </a>
+  );
+}
 
 export default function SiteNav({ page = "home" }) {
   const [theme, setTheme] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const navRef = useRef(null);
-  const menuButtonRef = useRef(null);
-  const isBlog = page === "blog";
+  const [scrolled, setScrolled] = useState(false);
+  const links = navLinks(page);
+  const solid = scrolled || page !== "home";
 
   useEffect(() => {
-    const root = document.documentElement;
-    setTheme(root.getAttribute("data-theme") || "dark");
-  }, []);
-
-  useEffect(() => {
-    if (!theme) return;
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  useEffect(() => {
-    if (isBlog) return undefined;
-    const nav = navRef.current;
-    if (!nav) return undefined;
-
-    const updateScrollState = () => {
-      nav.classList.toggle("scrolled", window.scrollY > 48);
-    };
+    setTheme(document.documentElement.getAttribute("data-theme") || "dark");
+    const updateScrollState = () => setScrolled(window.scrollY > 16);
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
-
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, [isBlog]);
+  }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    const closeOnEscape = (event) => {
-      if (event.key !== "Escape") return;
-      setMenuOpen(false);
-      menuButtonRef.current?.focus();
-    };
-    const closeOnDesktop = () => {
-      if (window.matchMedia("(min-width: 56.25rem)").matches) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", closeOnEscape);
-    window.addEventListener("resize", closeOnDesktop, { passive: true });
-    return () => {
-      document.removeEventListener("keydown", closeOnEscape);
-      window.removeEventListener("resize", closeOnDesktop);
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    document.body.classList.toggle("nav-open", menuOpen);
-    return () => document.body.classList.remove("nav-open");
-  }, [menuOpen]);
-
-  const homeHref = "/";
-  const sectionHref = (href) => (isBlog ? `/${href}` : href);
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    setTheme(next);
+  };
 
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <nav
-        ref={navRef}
-        id="nav"
-        className={`${isBlog ? "nav-scroll nav-solid" : "nav-scroll"}${menuOpen ? " nav-open" : ""}`}
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200",
+          solid ? "border-panel-border bg-bg/90 backdrop-blur-md" : "border-transparent",
+        )}
       >
-        <a href={homeHref} className="nav-logo">
-          davidprosperisinguzo.online
-        </a>
-        <div className="nav-controls">
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="nav-menu-btn"
-            id="navMenuBtn"
-            aria-expanded={menuOpen}
-            aria-controls="navMenu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-[var(--nav-height)] max-w-[var(--content-max)] items-center justify-between gap-4 px-[var(--space-page-x)]"
+        >
+          <a
+            href="/"
+            className="inline-flex min-h-[var(--touch-min)] min-w-0 items-center font-display text-sm font-bold tracking-wide text-teal transition-opacity hover:opacity-80 sm:text-base"
           >
-            <span className="nav-menu-bar" />
-            <span className="nav-menu-bar" />
-            <span className="nav-menu-bar" />
-          </button>
-          <button
-            className="theme-toggle"
-            id="themeToggle"
-            type="button"
-            aria-label={
-              theme ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle color theme"
-            }
-            aria-pressed={theme === "dark"}
-            onClick={() =>
-              setTheme((current) => {
-                const active =
-                  current || document.documentElement.getAttribute("data-theme") || "dark";
-                return active === "dark" ? "light" : "dark";
-              })
-            }
-          >
-            <span className="theme-icon" id="themeIcon" aria-hidden="true">
-              {theme === "light" ? "☾" : "☀"}
-            </span>
-            <span id="themeLabel">
-              {theme === "light" ? "dark" : "light"}
-            </span>
-          </button>
-        </div>
-        <div className="nav-panel" id="navMenu">
-          <ul className="nav-links">
-            {links.map(([label, href]) => (
-              <li key={label}>
-                <a href={sectionHref(href)} onClick={() => setMenuOpen(false)}>
-                  {label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href="/blog/"
-                aria-current={isBlog ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                blog
-              </a>
-            </li>
-            <li>
-              <a href={sectionHref("#contact")} onClick={() => setMenuOpen(false)}>
-                contact
-              </a>
-            </li>
-            <li>
-              <a
-                href={cvUrl}
-                download="David-Prosper-Isinguzo-CV.pdf"
-                onClick={() => setMenuOpen(false)}
-              >
-                resume
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
+            <span className="mr-[1ch] font-mono font-normal text-text-muted" aria-hidden="true">$</span>
+            davidprosperisinguzo.online
+          </a>
+
+          <div className="-mr-3 flex shrink-0 items-center gap-1 lg:gap-3">
+            <ul className="hidden items-center gap-5 lg:flex">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <NavLink link={link} />
+                </li>
+              ))}
+            </ul>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            >
+              {theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+            </Button>
+
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+                  <Menu aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="w-72" aria-describedby={undefined}>
+                <SheetTitle className="flex h-[var(--nav-height)] items-center border-b border-panel-border px-5">
+                  Menu
+                </SheetTitle>
+                <ul className="px-5 py-3">
+                  {links.map((link) => (
+                    <li key={link.label} className="border-b border-hairline last:border-0">
+                      <SheetClose asChild>
+                        <NavLink link={link} className="w-full" />
+                      </SheetClose>
+                    </li>
+                  ))}
+                </ul>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </nav>
+      </header>
     </>
   );
 }

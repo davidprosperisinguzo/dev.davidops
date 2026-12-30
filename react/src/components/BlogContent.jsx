@@ -1,69 +1,57 @@
 import { useState } from "react";
 import articles from "../../../articles.json";
+import { cn } from "../lib/utils";
+import ArticleCard from "./ArticleCard.jsx";
+import { Badge } from "./ui/badge";
+import { Terminal, TerminalCommand, TerminalComment, TerminalCursor, TerminalKey, TerminalLine, TerminalPrompt, TerminalValue } from "./ui/terminal";
 
-function EmptyState() {
+function EmptyState({ children }) {
   return (
     <div className="articles-empty terminal">
-      <div className="terminal-bar" aria-hidden="true">
-        <span className="terminal-dot" />
-        <span className="terminal-dot" />
-        <span className="terminal-dot" />
-      </div>
-      <pre className="terminal-body">
-        <code>
-          <span className="t-line">
-            <span className="t-prompt">$</span>{" "}
-            <span className="t-cmd">ls -1 posts/</span>
-          </span>
-          {"\n"}
-          <span className="t-line">
-            <span className="t-comment">
-              # no posts yet — first runbook in progress
-            </span>
-          </span>
-          {"\n"}
-          <span className="t-line">
-            <span className="t-prompt">$</span>{" "}
-            <span className="t-cursor" />
-          </span>
-        </code>
-      </pre>
+      <Terminal className="max-w-xl">
+        <TerminalLine>
+          <TerminalPrompt>$ </TerminalPrompt>
+          <TerminalCommand>ls -1 posts/</TerminalCommand>
+        </TerminalLine>
+        <TerminalLine>
+          <TerminalComment># {children}</TerminalComment>
+        </TerminalLine>
+        <TerminalLine>
+          <TerminalPrompt>$ </TerminalPrompt>
+          <TerminalCursor />
+        </TerminalLine>
+      </Terminal>
     </div>
   );
 }
 
 function FeaturedArticle({ article }) {
   return (
-    <a className="featured-article reveal" href={article.href}>
-      <span className="featured-label">Featured</span>
-      <div className="featured-content">
-        <div className="featured-meta">{article.meta}</div>
-        <h3 className="featured-title">{article.title}</h3>
-        <p className="featured-excerpt">{article.excerpt}</p>
-        <div className="featured-tags">
+    <a
+      href={article.href}
+      className="mb-8 grid items-center gap-8 rounded-lg border border-teal-line bg-panel p-6 transition-colors hover:border-teal lg:grid-cols-[1.25fr_0.75fr] lg:p-8"
+    >
+      <div className="space-y-4">
+        <p className="text-xs text-text-muted">
+          <span className="text-teal">Featured</span> · {article.meta}
+        </p>
+        <h2 className="text-2xl">{article.title}</h2>
+        <p className="max-w-prose text-sm text-text-muted">{article.excerpt}</p>
+        <div className="flex flex-wrap gap-2">
           {(article.tags ?? []).map((tag) => (
-            <span className="featured-tag" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        <span className="featured-read">Read article →</span>
-      </div>
-      <div className="featured-visual terminal">
-        <div className="terminal-bar" aria-hidden="true">
-          <span className="terminal-dot" />
-          <span className="terminal-dot" />
-          <span className="terminal-dot" />
-        </div>
-        <div className="terminal-body">
-          {(article.visual ?? []).map((line) => (
-            <div className="t-line" key={line.label}>
-              <span className="t-key">{line.label}</span>{" "}
-              <span className="t-val">{line.highlight}</span>
-            </div>
+            <Badge key={tag}>{tag}</Badge>
           ))}
         </div>
       </div>
+      {article.visual?.length > 0 && (
+        <Terminal>
+          {article.visual.map((line) => (
+            <TerminalLine key={line.label}>
+              <TerminalKey>{line.label}</TerminalKey> <TerminalValue>{line.highlight}</TerminalValue>
+            </TerminalLine>
+          ))}
+        </Terminal>
+      )}
     </a>
   );
 }
@@ -71,9 +59,15 @@ function FeaturedArticle({ article }) {
 export default function BlogContent({ data = articles }) {
   const [activeFilter, setActiveFilter] = useState("All");
   const entries = [
-    ...data.published.map((article) => ({ ...article, comingSoon: false })),
+    ...data.published,
     ...data.comingSoon.map((article) => ({ ...article, comingSoon: true })),
   ];
+
+  // Nothing to filter yet: show only the empty state.
+  if (entries.length === 0 && !data.featured) {
+    return <EmptyState>no posts yet — first runbook in progress</EmptyState>;
+  }
+
   const visibleEntries =
     activeFilter === "All"
       ? entries
@@ -81,64 +75,39 @@ export default function BlogContent({ data = articles }) {
 
   return (
     <>
-      <div
-        className="filter-bar"
-        role="group"
-        aria-label="Filter articles by topic"
-      >
+      {data.featured && <FeaturedArticle article={data.featured} />}
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by topic">
         {data.filters.map((filter) => (
           <button
             type="button"
-            className={`filter-btn${activeFilter === filter ? " active" : ""}`}
-            data-filter={filter}
-            aria-pressed={activeFilter === filter}
             key={filter}
+            aria-pressed={activeFilter === filter}
             onClick={() => setActiveFilter(filter)}
+            className={cn(
+              "min-h-[var(--touch-min)] cursor-pointer rounded-full border px-4 text-xs transition-colors",
+              activeFilter === filter
+                ? "border-teal bg-teal text-on-teal"
+                : "border-panel-border bg-panel text-text-muted hover:border-teal-dim hover:text-teal",
+            )}
           >
             {filter}
           </button>
         ))}
       </div>
-      {data.featured && <FeaturedArticle article={data.featured} />}
-      <div className="articles-grid">
-        {visibleEntries.length === 0 ? (
-          <EmptyState />
-        ) : (
-          visibleEntries.map((article) =>
-            article.comingSoon ? (
-              <div
-                className="article-card coming-soon"
-                data-filter={(article.filters ?? []).join(" ")}
-                key={article.title}
-              >
-                <div className="article-tag">{article.tag}</div>
-                <h3 className="article-title">{article.title}</h3>
-                <p className="article-excerpt">{article.excerpt}</p>
-                <div className="article-meta">
-                  <span>Coming soon</span>
-                </div>
-              </div>
-            ) : (
-              <a
-                href={article.href}
-                className="article-card"
-                data-filter={(article.filters ?? []).join(" ")}
-                key={article.href}
-              >
-                <div className="article-tag">{article.tag}</div>
-                <h3 className="article-title">{article.title}</h3>
-                <p className="article-excerpt">{article.excerpt}</p>
-                <div className="article-meta">
-                  <span>{article.year}</span>
-                  <span>·</span>
-                  <span>{article.readMinutes}</span>
-                </div>
-                <span className="article-read">Read →</span>
-              </a>
-            ),
-          )
-        )}
-      </div>
+      {visibleEntries.length === 0 ? (
+        <EmptyState>nothing filed under {activeFilter} yet</EmptyState>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleEntries.map((article) => (
+            <ArticleCard
+              key={article.href ?? article.title}
+              article={article}
+              href={article.comingSoon ? undefined : article.href}
+              heading="h2"
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }

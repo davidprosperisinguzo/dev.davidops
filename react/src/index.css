@@ -1,0 +1,181 @@
+@import "../../assets/tokens.css";
+@import "tailwindcss";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-teal: var(--teal);
+  --color-teal-dim: var(--teal-dim);
+  --color-panel-raised: var(--panel-raised);
+  --color-teal-wash: var(--teal-wash);
+  --color-teal-line: var(--teal-line);
+  --color-hairline: var(--hairline);
+  --color-focus-ring: var(--focus-ring);
+  --color-on-teal: var(--on-teal);
+
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --text-base: var(--text-base);
+  --text-sm: var(--text-sm);
+  --text-xs: var(--text-xs);
+  --text-base--line-height: var(--leading);
+  --text-sm--line-height: var(--leading);
+  --leading: var(--leading);
+  --leading-tight: var(--leading-tight);
+  --tracking-label: var(--tracking-label);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --shadow: var(--shadow);
+
+  --ease-out: var(--ease-out);
+  --duration-fast: var(--duration-fast);
+  --duration-normal: var(--duration-normal);
+
+  --content-max: var(--content-max);
+  --prose-max: var(--prose-max);
+  --nav-height: var(--nav-height);
+  --touch-min: var(--touch-min);
+
+  --space-page-x: var(--space-page-x);
+  --space-page-y: var(--space-page-y);
+  --space-section: var(--space-section);
+  --space-stack: var(--space-stack);
+
+  --animate-dot-pulse: dot-pulse 2.4s var(--ease-out) infinite;
+  --animate-cursor-blink: cursor-blink 1.15s steps(2, start) infinite;
+
+  @keyframes dot-pulse {
+    0% { transform: scale(1); opacity: 0.55; }
+    70%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  @keyframes cursor-blink {
+    to { visibility: hidden; }
+  }
+
+  --animate-sheet-in: sheet-in 260ms var(--ease-out);
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
+  }
+}
+
+/* Element defaults live in the base layer so Tailwind utilities can override
+   them. Unlayered rules would beat every utility; Preflight does the reset. */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--panel-border) var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Clear the fixed header when jumping to an anchor. */
+  [id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  a,
+  dd {
+    overflow-wrap: break-word;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  ::selection {
+    background: var(--teal);
+    color: var(--on-teal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Section headers read as shell comments: "# about". */
+  .section-label {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    color: var(--text-muted);
+  }
+
+  .section-label::before {
+    content: "# ";
+    color: var(--teal-dim);
+  }
+
+  .inline-code {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--teal-line);
+    border-radius: var(--radius-sm);
+    background: var(--teal-wash);
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: var(--space-page-x);
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--teal);
+    color: var(--on-teal);
+    font-size: var(--text-sm);
+    transform: translateY(-200%);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
